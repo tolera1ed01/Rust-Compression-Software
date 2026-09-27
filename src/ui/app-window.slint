@@ -1,0 +1,40 @@
+export component AppWindow inherits Window {
+    min-height: 300px;
+    min-width: 400px;
+
+    callback trigger-dialogue;
+
+    MenuBar {
+        Menu {
+            title: @tr("File");
+
+            MenuItem {
+                title: @tr("Open File / Folder");
+                activated => {
+                    trigger-dialogue()
+                }
+            }
+
+            MenuItem {
+                title: @tr("Recent Files");
+            }
+
+            MenuItem {
+                title: @tr("Clear Queue");
+            }
+
+            MenuItem {
+                title: @tr("Quit");
+            }
+        }
+        Menu {
+            title: @tr("Edit");
+        }
+        Menu {
+            title: @tr("View");
+        }
+        Menu {
+            title: @tr("Help");
+        }
+    }
+}

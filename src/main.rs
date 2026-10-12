@@ -1,6 +1,4 @@
-pub mod database;
 pub mod scanner;
-pub mod analyzer;
 pub mod engine;
 
 slint::include_modules!();

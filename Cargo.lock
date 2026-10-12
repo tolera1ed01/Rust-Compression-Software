@@ -9,6 +9,7 @@ dependencies = [
  "rfd",
  "slint",
  "slint-build",
+ "walkdir",
 ]
 
 [[package]]

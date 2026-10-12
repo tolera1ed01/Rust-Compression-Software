@@ -1,2 +1,2 @@
-mod video;
-mod image;
+pub mod video;
+pub mod image;

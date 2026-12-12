@@ -1,16 +1,17 @@
 use std::path::PathBuf;
+use std::sync::mpsc::Sender;
 use walkdir::WalkDir;
-use crate::engine;
+use crate::engine::CompressionJob;
 
-pub fn batch_scan(paths: Vec<PathBuf>) {
+pub fn batch_scan(paths: Vec<PathBuf>, tx: Sender<CompressionJob>) {
     for path in paths {
         for entry in WalkDir::new(path).into_iter().filter_map(|e| e.ok()) {
             match entry.path().extension().and_then(|s| s.to_str()) {
                 Some("png") | Some("jpg") => {
-                    engine::image::enqueue_image(entry.path().to_path_buf());
+                    tx.send(CompressionJob::Image(entry.into_path())).unwrap()
                 }
                 Some("mp4") | Some("mkv") => {
-                    engine::video::enqueue_video(entry.path().to_path_buf());
+                    tx.send(CompressionJob::Video(entry.into_path())).unwrap()
                 }
                 _ => {}
             }
